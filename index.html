@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10271f">
+  <meta name="description" content="ہماری پیاری مائیں — اردو اسلامی کتاب کا آن لائن فلپ بک مطالعہ">
+  <title>ہماری پیاری مائیں | اسلامی اردو کتب</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root{--green:#10271f;--green2:#18392d;--gold:#c8a45d;--gold2:#e7d3a0;--cream:#f4efdf;--ink:#26332b;--muted:#a9b6aa}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--green);color:var(--cream);font-family:'Noto Nastaliq Urdu',serif;min-height:100vh}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:radial-gradient(circle at 1px 1px,var(--gold) 1px,transparent 0);background-size:28px 28px}
+    .topbar{position:relative;z-index:2;border-bottom:1px solid #c8a45d55;background:#0b1d17eF;padding:12px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .brand{display:flex;align-items:center;gap:10px;color:var(--gold2);font-size:15px}.brand-mark{width:38px;height:38px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:18px}
+    .top-link{font-size:12px;color:var(--gold2);text-decoration:none;border:1px solid #c8a45d77;padding:7px 13px;border-radius:30px}
+    .hero{position:relative;text-align:center;padding:43px 18px 25px;max-width:900px;margin:auto}.bismillah{font-size:22px;color:var(--gold2);margin-bottom:13px}.ornament{color:var(--gold);letter-spacing:7px;font-size:18px}.hero h1{font-size:clamp(30px,6vw,54px);line-height:1.9;color:var(--gold2);margin:5px 0 2px;font-weight:600;text-shadow:0 3px 18px #0008}.hero p{color:#d4d9ce;font-size:14px;line-height:2.2;margin:5px auto;max-width:620px}
+    .book-info{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:18px}.pill{border:1px solid #c8a45d66;border-radius:30px;padding:5px 13px;color:var(--gold2);font-size:11px}
+    .reader-shell{position:relative;z-index:1;max-width:1120px;margin:15px auto 45px;padding:0 16px}.reader-card{background:linear-gradient(145deg,#1b3a2e,#0c2019);border:1px solid #c8a45d66;border-radius:19px;padding:15px;box-shadow:0 18px 55px #0005}
+    .reader-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:2px 5px 13px}.reader-title{color:var(--gold2);font-size:15px}.reader-hint{font-size:11px;color:var(--muted)}
+    #flip-stage{height:min(72vh,790px);min-height:390px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse,#29483a 0%,#10271f 68%);border:1px solid #c8a45d33;border-radius:12px;padding:8px}
+    #flipbook{margin:auto!important}.page{background:#fff;color:#222;overflow:hidden}.page .page-content{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#fff}.page canvas{display:block;width:100%;height:100%;object-fit:contain}.page-loading{font-family:Arial,sans-serif;color:#666;font-size:13px}
+    .toolbar{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;padding:15px 4px 4px}.tool-btn{font-family:inherit;border:1px solid #c8a45d77;background:#244334;color:#f5e8c7;border-radius:9px;padding:7px 13px;font-size:12px;cursor:pointer;min-height:39px}.tool-btn:hover{background:#315640}.tool-btn.primary{background:var(--gold);color:#17251c;border-color:var(--gold);font-weight:600}.tool-btn:disabled{opacity:.4;cursor:not-allowed}.page-jump{width:65px;background:#0c1e17;border:1px solid #c8a45d77;border-radius:8px;color:white;padding:8px;text-align:center;font:14px Arial}
+    .progress-wrap{height:4px;background:#ffffff20;border-radius:10px;margin:12px 5px 0;overflow:hidden}.progress{height:100%;width:0;background:var(--gold);transition:width .2s}.page-status{text-align:center;color:var(--gold2);font:11px Arial;margin-top:9px;direction:ltr}
+    .about{max-width:850px;margin:0 auto 40px;padding:0 20px;text-align:center}.about h2{font-size:21px;color:var(--gold2);font-weight:500}.about p{font-size:13px;line-height:2.4;color:#c5cec5}.footer{border-top:1px solid #c8a45d44;text-align:center;padding:20px;color:#aeb9ae;font-size:11px;line-height:2}
+    #load-error{display:none;text-align:center;color:#ffdbbd;font-size:13px;line-height:2;padding:20px}.loading-note{font:12px Arial;color:#d7ddcf;text-align:center;padding:8px}
+    @media(max-width:600px){.topbar{padding:9px 14px}.brand{font-size:12px}.hero{padding-top:28px}.reader-shell{padding:0 8px;margin-top:8px}.reader-card{padding:8px;border-radius:13px}#flip-stage{height:66vh;min-height:350px;padding:3px}.reader-head{padding:4px 5px 10px}.reader-hint{width:100%}.tool-btn{padding:7px 10px;font-size:11px}.about{margin-bottom:25px}}
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="brand"><span class="brand-mark"><i class="fa-solid fa-book-open"></i></span><span>اسلامی اردو لائبریری</span></div>
+    <a class="top-link" href="book.pdf" download><i class="fa-solid fa-download"></i> PDF ڈاؤن لوڈ</a>
+  </nav>
+
+  <header class="hero">
+    <div class="bismillah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+    <div class="ornament">✦ ۞ ✦</div>
+    <h1>ہماری پیاری مائیں</h1>
+    <p>ازواجِ مطہرات رضی اللہ عنہن کی پاکیزہ زندگیوں کے مطالعے کے لیے ایک خوبصورت آن لائن کتاب</p>
+    <div class="book-info">
+      <span class="pill">مصنف: علی اصغر تقی ڈھاکانی</span>
+      <span class="pill">اردو کتاب</span>
+      <span class="pill">PDF کے 136 صفحات</span>
+    </div>
+  </header>
+
+  <main class="reader-shell">
+    <section class="reader-card" aria-label="کتاب پڑھنے کا فلپ بک ریڈر">
+      <div class="reader-head">
+        <div class="reader-title"><i class="fa-solid fa-book-quran"></i> کتاب کا مطالعہ</div>
+        <div class="reader-hint">صفحہ پلٹنے کے لیے کتاب کے کنارے پر کلک کریں یا نیچے بٹن استعمال کریں</div>
+      </div>
+      <div id="flip-stage">
+        <div id="flipbook" aria-live="polite"></div>
+      </div>
+      <div id="load-error">کتاب لوڈ نہیں ہو سکی۔ تصدیق کریں کہ <b>book.pdf</b> اسی فولڈر میں موجود ہے، پھر صفحہ دوبارہ کھولیں۔</div>
+      <div class="toolbar">
+        <button class="tool-btn" id="firstBtn" title="پہلا صفحہ"><i class="fa-solid fa-angles-right"></i></button>
+        <button class="tool-btn" id="prevBtn"><i class="fa-solid fa-chevron-right"></i> پچھلا</button>
+        <span style="font:12px Arial;color:#f5e8c7;direction:rtl">صفحہ</span>
+        <input class="page-jump" id="pageInput" type="number" min="1" max="136" value="1" aria-label="صفحہ نمبر">
+        <span style="font:12px Arial;color:#f5e8c7">/ 136</span>
+        <button class="tool-btn" id="nextBtn">اگلا <i class="fa-solid fa-chevron-left"></i></button>
+        <button class="tool-btn" id="lastBtn" title="آخری صفحہ"><i class="fa-solid fa-angles-left"></i></button>
+        <button class="tool-btn" id="fullBtn"><i class="fa-solid fa-expand"></i> فل اسکرین</button>
+      </div>
+      <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+      <div class="page-status" id="status">Loading book…</div>
+      <div class="loading-note" id="loadingNote">کتاب تیار ہو رہی ہے، براہِ کرم انتظار کریں…</div>
+    </section>
+  </main>
+
+  <section class="about">
+    <h2>کتاب کے بارے میں</h2>
+    <p>یہ ڈیجیٹل ریڈر اصل PDF صفحات دکھاتا ہے۔ صفحات کو پلٹنے کے لیے اگلا اور پچھلا بٹن، صفحہ نمبر، یا کتاب کے کنارے استعمال کریں۔ بہتر تجربے کے لیے انٹرنیٹ کنکشن فعال رکھیں۔</p>
+  </section>
+
+  <footer class="footer">بسم اللہ الرحمن الرحیم<br>اسلامی اردو لائبریری — مطالعہ، علم اور آگہی</footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://unpkg.com/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+  <script>
+    (() => {
+      'use strict';
+      const PDF_URL = './book.pdf';
+      const TOTAL_PAGES = 136;
+      const pdfjs = window.pdfjsLib;
+      if (!pdfjs || !window.St || !window.St.PageFlip) {
+        document.getElementById('load-error').style.display = 'block';
+        document.getElementById('load-error').textContent = 'Reader libraries load نہیں ہو سکیں۔ انٹرنیٹ کنکشن چیک کریں اور دوبارہ کوشش کریں۔';
+        document.getElementById('loadingNote').style.display = 'none';
+        return;
+      }
+      pdfjs.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      const pageElements = [];
+      const cache = new Set();
+      let pdfDoc, flip;
+      const bookNode = document.getElementById('flipbook');
+      const status = document.getElementById('status');
+      const input = document.getElementById('pageInput');
+      const progress = document.getElementById('progress');
+      const loadingNote = document.getElementById('loadingNote');
+
+      for (let i = 0; i < TOTAL_PAGES; i++) {
+        const page = document.createElement('div');
+        page.className = 'page';
+        page.dataset.index = String(i);
+        const content = document.createElement('div');
+        content.className = 'page-content';
+        const label = document.createElement('span');
+        label.className = 'page-loading';
+        label.textContent = 'Page ' + (i + 1);
+        content.appendChild(label);
+        page.appendChild(content);
+        bookNode.appendChild(page);
+        pageElements.push(page);
+      }
+
+      async function renderPage(index) {
+        if (index < 0 || index >= TOTAL_PAGES || cache.has(index)) return;
+        cache.add(index);
+        try {
+          const page = await pdfDoc.getPage(index + 1);
+          const host = pageElements[index].querySelector('.page-content');
+          const base = page.getViewport({ scale: 1 });
+          const availableWidth = 420;
+          const scale = Math.min(1.5, Math.max(0.8, availableWidth / base.width));
+          const viewport = page.getViewport({ scale });
+          const canvas = document.createElement('canvas');
+          const context = canvas.getContext('2d', { alpha: false });
+          canvas.width = Math.floor(viewport.width);
+          canvas.height = Math.floor(viewport.height);
+          canvas.style.width = '100%';
+          canvas.style.height = '100%';
+          canvas.style.objectFit = 'contain';
+          host.replaceChildren(canvas);
+          await page.render({ canvasContext: context, viewport }).promise;
+          page.cleanup();
+        } catch (err) {
+          cache.delete(index);
+          console.error('Page render failed:', index + 1, err);
+        }
+      }
+
+      function updateStatus(index) {
+        const current = Math.min(TOTAL_PAGES, Math.max(1, index + 1));
+        input.value = current;
+        progress.style.width = (current / TOTAL_PAGES * 100) + '%';
+        status.textContent = 'PAGE ' + current + ' / ' + TOTAL_PAGES;
+        document.getElementById('prevBtn').disabled = current === 1;
+        document.getElementById('firstBtn').disabled = current === 1;
+        document.getElementById('nextBtn').disabled = current === TOTAL_PAGES;
+        document.getElementById('lastBtn').disabled = current === TOTAL_PAGES;
+        [index - 1, index, index + 1, index + 2].forEach(renderPage);
+        // Keep memory use modest on phones by releasing canvases far from the current spread.
+        pageElements.forEach((el, i) => {
+          if (Math.abs(i - index) > 4 && cache.has(i)) {
+            const canvas = el.querySelector('canvas');
+            if (canvas) { canvas.width = 1; canvas.height = 1; }
+            const host = el.querySelector('.page-content');
+            const label = document.createElement('span');
+            label.className = 'page-loading';
+            label.textContent = 'Page ' + (i + 1);
+            host.replaceChildren(label);
+            cache.delete(i);
+          }
+        });
+      }
+
+      async function start() {
+        try {
+          const task = pdfjs.getDocument({ url: PDF_URL });
+          pdfDoc = await task.promise;
+          const count = pdfDoc.numPages;
+          if (count !== TOTAL_PAGES) {
+            console.warn('PDF page count differs from configured count:', count);
+            document.querySelector('.page-status').textContent = 'PAGE 1 / ' + count;
+            input.max = count;
+            document.querySelector('.toolbar span:nth-of-type(2)').textContent = '/ ' + count;
+          }
+          flip = new window.St.PageFlip(bookNode, {
+            width: 420,
+            height: 594,
+            size: 'stretch',
+            minWidth: 260,
+            maxWidth: 840,
+            minHeight: 360,
+            maxHeight: 1188,
+            maxShadowOpacity: 0.35,
+            showCover: true,
+            mobileScrollSupport: true,
+            usePortrait: true,
+            drawShadow: true,
+            flippingTime: 650,
+            startPage: 0,
+            autoSize: true,
+            clickEventForward: true,
+            useMouseEvents: true
+          });
+          flip.loadFromHTML(pageElements);
+          flip.on('flip', e => updateStatus(e.data));
+          flip.on('init', () => updateStatus(flip.getCurrentPageIndex()));
+          updateStatus(0);
+          loadingNote.style.display = 'none';
+        } catch (err) {
+          console.error(err);
+          document.getElementById('load-error').style.display = 'block';
+          loadingNote.style.display = 'none';
+        }
+      }
+
+      document.getElementById('nextBtn').addEventListener('click', () => flip && flip.flipNext());
+      document.getElementById('prevBtn').addEventListener('click', () => flip && flip.flipPrev());
+      document.getElementById('firstBtn').addEventListener('click', () => flip && flip.turnToPage(0));
+      document.getElementById('lastBtn').addEventListener('click', () => flip && flip.turnToPage(TOTAL_PAGES - 1));
+      input.addEventListener('change', () => {
+        if (!flip) return;
+        const value = Math.max(1, Math.min(TOTAL_PAGES, Number(input.value) || 1));
+        flip.turnToPage(value - 1);
+      });
+      document.getElementById('fullBtn').addEventListener('click', () => {
+        const stage = document.getElementById('flip-stage');
+        if (!document.fullscreenElement && stage.requestFullscreen) stage.requestFullscreen();
+        else if (document.exitFullscreen) document.exitFullscreen();
+      });
+      start();
+    })();
+  </script>
+</body>
+</html>
